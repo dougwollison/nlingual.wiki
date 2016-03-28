@@ -29,4 +29,6 @@ The following functions are accessible via the compatibility feature (enabled au
 
 If you're using functions not on this list, you'll have to update your code to the appropriate method within the `Registry`, `Translator`, `Rewriter` or whatever class houses the functionality you need.
 
-The filters have been renamed to lowercase, but the `Liason` class adds hooks to these that will run any callbacks on the old hooks. The one exception is the old `'nLingual_localize_here'` filter, who's new version is used in a different context (on the result of `Rewriter::localize_here()`). You'll need to modify your code to take this into account.
+The filters have been renamed to lowercase, but the `Liason` class adds hooks to these that will run any callbacks on the old hooks. The one exception is the old `'nLingual_localize_here'` filter, who's new version is used in a different context (on the result of `Rewriter::localize_here()`, similar to the old `'nLingual_localize_here_array'`). You'll need to modify your code to take this into account.
+
+Full documentation of the new filters and methods are in progress, but everything is well documented within the code itself via the PHPDoc blocks.
