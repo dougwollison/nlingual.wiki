@@ -31,6 +31,10 @@ If you're using functions not on this list, you'll have to update your code to t
 
 The filters have been renamed to lowercase, but the `Liason` class adds hooks to these that will run any callbacks on the old hooks. The one exception is the old `'nLingual_localize_here'` filter, who's new version is used in a different context (on the result of `Rewriter::localize_here()`, similar to the old `'nLingual_localize_here_array'`). You'll need to modify your code to take this into account.
 
+### URL Rewriting Changes
+
+The URL rewrite/redirect methods have been altered. If your site uses permalinks, you can choose path or domain prefix. The query string option has been removed and will only be usable if your site doesn't use permalinks. This is mostly due to the unreliable way to add the necessary `?lang=en` to URLs since some generate it before or after adding the trailing slash. Even if you set the method to query string ("get"), the system will auto-correct it to path prefix if it detects permalinks are enabled (and vice-versa).
+
 ***
 
 Full documentation of the new filters and methods are in progress, but everything is well documented within the code itself via the PHPDoc blocks.
