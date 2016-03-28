@@ -1,3 +1,5 @@
+Although there has been a concerted effort to provide ample backwards compatibility to systems using nLingual 1, there are still some potential issues that will need to be addressed, mostly regarding custom code that uses the nLingual API.
+
 ### Custom Queries
 
 Guaranteed, any custom SQL that involves the old nLingual tables will need rewriting. Unfortunately there was no feasible way to add backwards compatibility for this, but ideally, this won't take much work for patching your code.
