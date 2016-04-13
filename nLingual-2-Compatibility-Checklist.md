@@ -4,7 +4,7 @@ Although there has been a concerted effort to provide ample backwards compatibil
 
 Guaranteed, any custom SQL that involves the old nLingual tables will need rewriting. Unfortunately there was no feasible way to add backwards compatibility for this, but ideally, this won't take much work for patching your code.
 
-First, *the languages table is gone*, as it should never have been a table in the first place; you can access languages via `nLingual\Registry::languages()`. If you for whatever reason have queries that access the languages table, you'll have to rewrite them (if you're just using the join to match posts by language slug, you should be able to drop the join and search by `language_id` you can get from `nLingual\Registry::languages()->get($slug)`.
+First, *the languages table is gone*, as it should never have been a table in the first place; you can access languages via `nLingual\Registry::languages()`. If you for whatever reason have queries that access the languages table, you'll have to rewrite them (if you're just using the join to match posts by language slug, you should be able to drop the join and search by `language_id` you can get from `nLingual\Registry::languages()->get($slug)`).
 
 Second, any queries that access the translations table will need some minor rewriting. The `lang_id` column is now `language_id`, and `post_id` is now `object_id` (you'll need to specify the `object_type` too). Those column changes should be painless, and as for your JOIN clause, updating it from e.g. `($wpdb->nL_translations.post_id = wp_posts.ID)` to `($wpdb->nl_translations.object_id = $wpdb->posts.ID AND $wpdb->nl_translations.object_type = 'post')` should do the job. I've updated my own code this way and can vouch that it works.
 
